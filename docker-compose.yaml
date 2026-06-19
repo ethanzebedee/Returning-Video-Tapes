@@ -1,0 +1,38 @@
+version: '3'
+
+services:
+  authentication:
+    build:
+      context: ./authentication_service
+      dockerfile: Dockerfile
+    ports:
+      - "50051:50051"
+    networks:
+      - my-network
+  inventory:
+    build:
+      context: ./inventory_service
+      dockerfile: Dockerfile
+    ports:
+      - "50052:50052"
+    networks:
+      - my-network
+  payment:
+    build:
+      context: ./payment_service
+      dockerfile: Dockerfile
+    ports:
+      - "50053:50053"
+    networks:
+      - my-network
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - my-network
+
+networks:
+  my-network:
